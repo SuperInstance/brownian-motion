@@ -8,5 +8,9 @@ edition = "2021"
 
 keywords = ["brownian-motion"]
 
+homepage = "https://github.com/SuperInstance/brownian-motion"
+documentation = "https://docs.rs/brownian-motion"
+readme = "README.md"
+categories = ["mathematics", "science"]
 [dependencies]
 rand = "0.8"
