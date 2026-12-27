@@ -1,6 +1,6 @@
 [package]
 name = "brownian-motion"
-version = "0.1.1"
+version = "0.1.2"
 description = "Brownian Motion — Rust implementation with the SuperInstance polyformalism canary wired in."
 license = "MIT"
 repository = "https://github.com/SuperInstance/brownian-motion"

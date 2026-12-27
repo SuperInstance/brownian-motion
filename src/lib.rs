@@ -2,6 +2,7 @@
 //!
 //! Geometric Brownian motion and standard Wiener process utilities.
 
+#![doc = include_str!("../README.md")]
 use std::f64::consts::PI;
 
 /// Standard Wiener process (Brownian motion) simulator.
