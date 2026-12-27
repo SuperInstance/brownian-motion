@@ -17,7 +17,7 @@ impl BrownianMotion {
 
     /// Generate a single Brownian increment (scaled normal).
     pub fn increment(&self) -> f64 {
-        let u1: f64 = rand::random();
+        let u1: f64 = 1.0 - rand::random::<f64>(); // (0, 1]: ln(u1) stays finite
         let u2: f64 = rand::random();
         let z = (-2.0 * u1.ln()).sqrt() * (2.0 * PI * u2).cos();
         z * self.dt.sqrt()
@@ -58,7 +58,7 @@ impl GeometricBrownianMotion {
         let mut s = s0;
         for _ in 0..n {
             let dw = bm.increment();
-            s *= (self.mu - 0.5 * self.sigma * self.sigma) * self.dt + self.sigma * dw;
+            s *= ((self.mu - 0.5 * self.sigma * self.sigma) * self.dt + self.sigma * dw).exp();
             s = s.max(0.0);
             prices.push(s);
         }
@@ -87,6 +87,24 @@ pub fn max_drawdown(prices: &[f64]) -> f64 {
     max_dd
 }
 
+/// FNV-1a 64 — the digest every substrate in the SuperInstance fleet agrees on.
+pub const FNV_OFFSET: u64 = 0xcbf29ce484222325;
+pub const FNV_PRIME: u64 = 0x100000001b3;
+
+#[inline]
+pub fn fnv1a64(bytes: &[u8]) -> u64 {
+    let mut h = FNV_OFFSET;
+    for &b in bytes {
+        h = (h ^ b as u64).wrapping_mul(FNV_PRIME);
+    }
+    h
+}
+
+/// True if this crate's FNV-1a still agrees with the rest of the fleet.
+pub fn canary_holds() -> bool {
+    fnv1a64("café Δ 日本語".as_bytes()) == 0x024a555471370b18d
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -111,22 +129,4 @@ mod tests {
         let path = vec![0.0, 1.0, 2.0, 3.0];
         assert_eq!(quadratic_variation(&path), 3.0);
     }
-}
-
-/// FNV-1a 64 — the digest every substrate in the SuperInstance fleet agrees on.
-pub const FNV_OFFSET: u64 = 0xcbf29ce484222325;
-pub const FNV_PRIME: u64 = 0x100000001b3;
-
-#[inline]
-pub fn fnv1a64(bytes: &[u8]) -> u64 {
-    let mut h = FNV_OFFSET;
-    for &b in bytes {
-        h = (h ^ b as u64).wrapping_mul(FNV_PRIME);
-    }
-    h
-}
-
-/// True if this crate's FNV-1a still agrees with the rest of the fleet.
-pub fn canary_holds() -> bool {
-    fnv1a64("café Δ 日本語".as_bytes()) == 0x024a555471370b18d
 }

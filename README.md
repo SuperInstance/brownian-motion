@@ -2,6 +2,13 @@
 
 A Rust library for **stochastic process simulation**, implementing standard Brownian motion (Wiener process), Geometric Brownian Motion (GBM), and path analytics including quadratic variation and maximum drawdown.
 
+## Install
+
+```toml
+[dependencies]
+brownian-motion = "0.1"
+```
+
 ## Why It Matters
 
 Brownian motion is the mathematical foundation of quantitative finance, physical diffusion, and stochastic optimization. The Wiener process W(t) underlies:
@@ -120,3 +127,8 @@ Measured on the ProArt proving ground, 2026-12-27:
 - cargo test on ProArt (CARGO_BUILD_JOBS=2): 5 passed, 0 failed.
 - cargo clippy --all-targets: rc=0, 2 warning lines.
 - no example/bench in repo; test counts above are the measured record.
+
+## Related
+
+- [conservation-core](https://github.com/SuperInstance/conservation-core) — diffusion as one reading of a conserved budget
+- [which-way](https://github.com/SuperInstance/which-way) — randomized estimation that holds through drift and noise
